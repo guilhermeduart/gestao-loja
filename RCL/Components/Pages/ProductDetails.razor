@@ -1,0 +1,41 @@
+﻿@page "/product/{id:int}"
+@inject ProductService ProductService
+
+@code {
+    [Parameter] public int id { get; set; }
+    private Product product;
+
+    protected override async Task OnInitializedAsync()
+    {
+        <!-- product = await ProductService.GetProductByIdAsync(id); -->
+    }
+}
+
+@if (product == null)
+{
+    <p>Carregando...</p>
+}
+else
+{
+    <div class="product-details">
+        <img src="@product.ImageUrl" alt="@product.Name" />
+        <h1>@product.Name</h1>
+        <p>Descrição: @product.Description</p>
+        <p>Preço: @product.Price</p>
+        <button @onclick="AddToCart">Adicionar ao Carrinho</button>
+    </div>
+}
+
+@code {
+    private void AddToCart()
+    {
+        // Código para adicionar ao carrinho
+    }
+}
+
+<style>
+    .product-details img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>

@@ -1,0 +1,14 @@
+﻿@page "/home"
+@page "/product/{id:int}"
+@page "/login"
+@page "/cart"
+
+<Router AppAssembly="@typeof(Routes).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <h3>Página não encontrada</h3>
+    </NotFound>
+</Router>

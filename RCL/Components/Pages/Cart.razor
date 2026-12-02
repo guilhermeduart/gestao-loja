@@ -1,0 +1,26 @@
+﻿@page "/cart"
+@inject CartService CartService
+
+<h1>Carrinho de Compras</h1>
+
+@if (CartService.Items.Count == 0)
+{
+    <p>O carrinho está vazio.</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in CartService.Items)
+        {
+            <li>@item.Product.Name - Quantidade: @item.Quantity</li>
+        }
+    </ul>
+    <button @onclick="Checkout">Finalizar Compra</button>
+}
+
+@code {
+    private void Checkout()
+    {
+        // Lógica de finalização da compra
+    }
+}

@@ -1,0 +1,33 @@
+﻿@inject NavigationManager NavigationManager
+
+@code {
+    [Parameter]
+    public Product Product { get; set; }
+}
+
+<div class="product-card">
+    <img src="@Product.ImageUrl" alt="@Product.Name" />
+    <h2>@Product.Name</h2>
+    <p>Preço: @Product.Price</p>
+    <button @onclick="()=> NavigateToDetails(Product.Id)">Ver detalhes</button>
+</div>
+
+@code {
+    private void NavigateToDetails(int id)
+    {
+        NavigationManager.NavigateTo($"/product/{id}");
+    }
+}
+
+<style>
+    .product-card {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+        }
+</style>

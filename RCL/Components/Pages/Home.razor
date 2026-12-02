@@ -1,0 +1,36 @@
+﻿@page "/"
+@page "/home"
+@inject ProductService ProductService
+
+<h1>Produtos em Destaque</h1>
+
+@if (products == null)
+{
+    <p>Carregando produtos...</p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var product in products)
+        {
+            <ProductCard Product="product" />
+        }
+    </div>
+}
+
+@code {
+    private List<Product> products;
+
+    protected override async Task OnInitializedAsync()
+    {
+        <!-- products = await ProductService.GetFeaturedProductsAsync(); -->
+    }
+}
+
+<style>
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+</style>
